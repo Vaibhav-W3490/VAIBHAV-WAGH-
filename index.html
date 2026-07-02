@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./vw.css">
+</head>
+
+<body>
+    <!--NAVBAR-->
+
+    <div class="navbar"><!--<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Developer">-->
+        <div class="logo">
+            <img src="https://cdn-icons-gif.flaticon.com/7211/7211795.gif" alt="" height="50" width="50">
+            <h2>VIP Solutions </h2>
+        </div>
+        <nav>
+            <ul>
+                <a href="#page1">Home</a>
+                <a href="#page2">Services</a>
+                <a href="#page3">Projects</a>
+                <a href="#page4">Skills </a>
+                <a href="#page5">Help</a>
+                <a href="#page6">Contact</a>
+                <a href="#page7">More...</a>
+            </ul>
+
+        </nav>
+    </div>
+
+    <!--PAGE 1-->
+
+    <div id="page1">
+
+        <div class="info">
+
+            <h1> Mr Vaibhav Wagh</h1>
+
+            <p>Hello ! My name is Vaibhav Wagh, and I am an aspiring MERN Stack Developer with a strong passion for web
+                development and modern technologies. I enjoy building responsive, user-friendly, and high-performance
+                web applications that solve real-world problems. My journey in programming began with learning HTML and
+                CSS, and since then I have continuously expanded my skills in JavaScript and full-stack development. I
+                believe that learning is a continuous process, and I always strive to improve my technical knowledge and
+                problem-solving abilities.</p>
+
+            <p> My primary expertise lies in the MERN Stack, which includes MongoDB, Express.js, React.js, and Node.js.
+                I use MongoDB to design efficient and scalable databases. With Express.js and Node.js, I create secure
+                and fast backend APIs that power modern web applications. On the frontend, I use React.js to build
+                dynamic, reusable, and interactive user interfaces. I enjoy creating applications that are both visually
+                appealing and highly functional.</p>
+
+
+
+            <p> I enjoy developing projects such as portfolio websites, responsive landing pages, management systems,
+                and interactive web applications. My goal is not only to write code but also to create solutions that
+                provide a great user experience. I pay close attention to design, performance, accessibility, and
+                responsiveness so that every application works smoothly across different devices and screen sizes.</p>
+
+            <button>Read More ...</button>
+
+        </div>
+
+        <div class="image">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Developer">
+        </div>
+
+    </div>
+
+    <!--PAGE 2-->
+
+    <div id="page2">
+        <!--WEB DEVELOPMENT -->
+        <h1>SERVICES</h1>
+        <div class="web01">
+            <div class="web02">
+                <img src="https://cdn-icons-gif.flaticon.com/6416/6416394.gif" alt="">
+                <h2>WEB DEVELOPMENT !</h2>
+            </div>
+            <p>Web Development is the process of creating, designing, building, and maintaining websites
+                and web applications that run on the internet. It involves developing both the user interface
+                (what users see) and the server-side functionality (how the website works).
+                Web developers use technologies such as HTML, CSS, JavaScript, React, Node.js, Express.js,
+                and databases to create fast, responsive, and interactive websites.</p>
+        </div>
+
+        <!--MERN STACK-->
+        <div class="mern01">
+            <div class="mern02">
+                <img src="https://cdn-icons-gif.flaticon.com/6172/6172527.gif" alt="">
+                <h2>MERN STACK DEVELOPMENT !</h2>
+            </div>
+            <P>MERN Stack Development is a full-stack web development approach that
+                uses four JavaScript technologies: MongoDB, Express.js, React,
+                Node.js. It enables developers to build complete web applications,
+                from the frontend (user interface) to the backend (server and database),
+                using a single programming language—JavaScript..</P>
+        </div>
+
+    </div>
+
+    <!--PAGE 3-->
+
+    <div id="page3">
+        <div class="container">
+
+            <h2>Rock ! Paper ! Scissors !</h2>
+
+            <div class="buttons">
+                <button class="rock" onclick="playGame('Rock')">Rock</button>
+                <button class="paper" onclick="playGame('Paper')">Paper</button>
+                <button class="scissor" onclick="playGame('Scissor')">Scissor</button>
+            </div>
+
+            <div class="result" id="result">
+                Choose Your Move
+            </div>
+
+            <div class="stats" id="stats"></div>
+
+            <button class="reset" onclick="resetScore()">
+                Reset Score
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+
+        let gameStats =
+            JSON.parse(localStorage.getItem("gameStats"))
+            ||
+            {
+                score: 0,
+                highScore: 0,
+                matches: 0,
+                wins: 0,
+                losses: 0,
+                draws: 0
+            };
+
+        showStats();
+
+        function playGame(playerMove) {
+            let moves = ["Rock", "Paper", "Scissor"];
+
+            let computerMove =
+                moves[Math.floor(Math.random() * 3)];
+
+            let result = "";
+
+            if (playerMove === computerMove) {
+                result = "Draw";
+                gameStats.draws++;
+            }
+            else if (
+                (playerMove === "Rock" && computerMove === "Scissor") ||
+                (playerMove === "Paper" && computerMove === "Rock") ||
+                (playerMove === "Scissor" && computerMove === "Paper")
+            ) {
+                result = "You Win";
+                gameStats.score++;
+                gameStats.wins++;
+            }
+            else {
+                result = "You Lose";
+                gameStats.losses++;
+            }
+
+            gameStats.matches++;
+
+            if (gameStats.score > gameStats.highScore) {
+                gameStats.highScore = gameStats.score;
+            }
+
+            localStorage.setItem(
+                "gameStats",
+                JSON.stringify(gameStats)
+            );
+
+            document.getElementById("result").innerHTML =
+                `
+    You : ${playerMove}<br>
+    Computer : ${computerMove}<br>
+    ${result}
+    `;
+
+            showStats();
+        }
+
+        function showStats() {
+            let winPercentage = 0;
+
+            if (gameStats.matches > 0) {
+                winPercentage =
+                    ((gameStats.wins / gameStats.matches) * 100)
+                        .toFixed(2);
+            }
+
+            document.getElementById("stats").innerHTML =
+                `
+    <b>Current Score:</b> ${gameStats.score}<br>
+    <b>High Score:</b> ${gameStats.highScore}<br>
+    <b>Total Matches:</b> ${gameStats.matches}<br>
+    <b>Wins:</b> ${gameStats.wins}<br>
+    <b>Losses:</b> ${gameStats.losses}<br>
+    <b>Draws:</b> ${gameStats.draws}<br>
+    <b>Win Percentage:</b> ${winPercentage}%
+    `;
+        }
+
+        function resetScore() {
+            localStorage.removeItem("gameStats");
+
+            gameStats = {
+                score: 0,
+                highScore: 0,
+                matches: 0,
+                wins: 0,
+                losses: 0,
+                draws: 0
+            };
+
+            document.getElementById("result").innerHTML =
+                "Choose Your Move";
+
+            showStats();
+        }
+
+    </script>
+
+    <!--PAGE 4-->
+
+    <div id="page4">
+
+        <h1 class="skill-title">My Technical Skills</h1>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+
+                <h2>Frontend Development</h2>
+
+                <div class="skill">
+                    <span>HTML5</span>
+                    <div class="bar">
+                        <div class="html"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>CSS3</span>
+                    <div class="bar">
+                        <div class="css"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>JavaScript</span>
+                    <div class="bar">
+                        <div class="js"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>React.js</span>
+                    <div class="bar">
+                        <div class="react"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="skill-card">
+
+                <h2>Backend Development</h2>
+
+                <div class="skill">
+                    <span>Node.js</span>
+                    <div class="bar">
+                        <div class="node"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>Express.js</span>
+                    <div class="bar">
+                        <div class="express"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>MongoDB</span>
+                    <div class="bar">
+                        <div class="mongo"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="skill-card">
+
+                <h2>Programming</h2>
+
+                <div class="skill">
+                    <span>C</span>
+                    <div class="bar">
+                        <div class="c"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>C++</span>
+                    <div class="bar">
+                        <div class="cpp"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>Java</span>
+                    <div class="bar">
+                        <div class="java"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    </div>
+
+    <!--PAGE 5-->
+
+    <div id="page5">
+
+
+
+        <h1>Join Us </h1>
+        <form action="">
+            <div>
+                <label for="name">Name : </label>
+                <input type="text" id="name" placeholder="Enter Your Name ">
+            </div>
+
+            <div>
+                <label for="mname"> Middle Name : </label>
+                <input type="text" id="mname" placeholder="Enter Your Middle Name ">
+            </div>
+
+            <div>
+                <label for="lname">Last Name : </label>
+                <input type="text" id="lname" placeholder="Enter Your Last Name ">
+            </div>
+
+            <div>
+                <label for="email">Email :</label>
+                <input type="email" id="email" placeholder="Enter Your  Email">
+            </div>
+
+            <div>
+                <label for="number">Number :</label>
+                <input type="tel" id="number" placeholder="Enter Your Number ">
+            </div>
+
+            <div>
+                <label for="pro">Profession :</label>
+                <textarea id="pro" placeholder="Enter your Profession "></textarea>
+            </div>
+
+            <div>
+                <label for="subject">Subject :</label>
+                <input type="text" id="subject" placeholder="Enter Your Subject ">
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    <section id="page6">
+
+        <div class="bg-circle one"></div>
+        <div class="bg-circle two"></div>
+
+        <div class="contact-container">
+
+            <h1>CONTACT ME</h1>
+
+            <p class="subtitle">
+                Let's Build Something Amazing 🚀
+            </p>
+
+            <div class="contact-card">
+                <div class="icon">📞</div>
+
+                <div class="info">
+                    <h3>Phone</h3>
+                    <span>+91 94213 43413</span>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon">📧</div>
+
+                <div class="info">
+                    <h3>Email</h3>
+                    <span>vaibhavwagh2451@gmail.com</span>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon">💼</div>
+
+                <div class="info">
+                    <h3>LinkedIn</h3>
+                    <span>linkedin.com/in/Vaibhav Wagh</span>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon">💻</div>
+
+                <div class="info">
+                    <h3>GitHub</h3>
+                    <span>github.com/Vaibhav-W3490</span>
+                </div>
+            </div>
+
+            <button class="contact-btn">
+                Contact Me
+            </button>
+
+        </div>
+
+    </section>
+    <!-- ================= PAGE 7 ================= -->
+
+    <section id="page7">
+
+        <div class="thank-container">
+
+            <div class="thank-icon">
+                ❤️
+            </div>
+
+            <h1>Thank You!</h1>
+
+            <h2>Thanks For Visiting My Portfolio</h2>
+
+            <p>
+                I truly appreciate your time and interest in exploring my work.
+                Your visit means a lot to me.
+                If you have any project ideas, internship opportunities,
+                or collaboration proposals, feel free to contact me anytime.
+            </p>
+
+            <div class="thank-buttons">
+
+                <a href="#page1">
+                    <button class="home-btn">
+                        ⬆ Back To Home
+                    </button>
+                </a>
+
+                <a href="#page6">
+                    <button class="contact-btn2">
+                        📩 Contact Me
+                    </button>
+                </a>
+
+            </div>
+
+            <h3>
+                Designed & Developed By <br>
+                <span>Vaibhav Wagh</span>
+            </h3>
+
+        </div>
+
+    </section>
+
+   
+
+</html>
+</body>
+
+</html>
